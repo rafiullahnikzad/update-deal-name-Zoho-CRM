@@ -1,0 +1,16 @@
+void automation.update_deal_name(Int id)
+{
+deal = zoho.crm.getRecordById("Deals",id);
+dealStage = deal.get("Stage");
+info dealStage;
+ASEM_Project_Ref = deal.get("ASEM_Project_Ref");
+// Fetch required field values
+dealName = ifnull(deal.get("Deal_Name"),"");
+newDealName = ASEM_Project_Ref + "-" + dealName;
+// Prepare update map
+updateMap = Map();
+updateMap.put("Deal_Name",newDealName);
+// Update the Deal record
+response = zoho.crm.updateRecord("Deals",id,updateMap);
+info response;
+}
